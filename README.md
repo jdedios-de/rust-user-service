@@ -1,6 +1,9 @@
 
 # Rust User Service
 
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/b5ba62b0-c3de-4cfc-b148-a6642737dd04" />
+
+
 A backend user management REST API built with **Rust, Rocket, PostgreSQL, and SQLx**, following **Clean Architecture** principles.
 
 This project focuses on building a maintainable backend with clear separation of concerns, domain-driven design concepts, asynchronous database operations, secure password hashing, and automated testing.
