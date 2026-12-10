@@ -16,9 +16,17 @@
 *.crt
 
 # Database files and backups
-*.sql
+
 *.dump
 *.backup
+
+# Keep SQLx migration files in Git
+!migrations/
+!migrations/*.sql
+
+# Core dumps
+*.core
+core
 
 # Logs and temporary files
 *.log
