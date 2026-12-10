@@ -8,9 +8,7 @@ use crate::infrastructure::persistence::postgres::{
 
 use crate::application::ports::{PasswordHasher, UserRepository};
 use crate::application::use_cases::CreateUser;
-
 use crate::infrastructure::security::Argon2PasswordHasherAdapter;
-
 use crate::presentation::http::routes;
 
 pub async fn build() -> Result<Rocket<Build>, Box<dyn std::error::Error + Send + Sync>> {
@@ -26,9 +24,19 @@ pub async fn build() -> Result<Rocket<Build>, Box<dyn std::error::Error + Send +
 
     let create_user = CreateUser::new(user_repository, password_hasher);
 
-    let rocket = rocket::build().manage(create_user).mount(
+    // Use Render's PORT when deployed; otherwise use 8001 locally.
+    let port: u16 = std::env::var("PORT")
+        .unwrap_or_else(|_| "8001".to_string())
+        .parse()?;
+
+    let figment = rocket::Config::figment()
+        .merge(("address", "0.0.0.0"))
+        .merge(("port", port));
+
+    let rocket = rocket::custom(figment).manage(create_user).mount(
         "/",
         rocket::routes![routes::health::health, routes::users::create_user],
     );
+
     Ok(rocket)
 }
